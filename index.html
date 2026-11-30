@@ -48,6 +48,16 @@
   th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid #eee; }
   th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
   .fr { font-weight: bold; color: var(--accent-2); }
+  .speak {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-left: 0.4rem;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .speak:hover { transform: scale(1.25); }
   .tip {
     background: #fff8e6;
     border-left: 4px solid #f0b429;
@@ -63,7 +73,7 @@
 <header>
   <div class="inner">
     <h1>Cours de Français</h1>
-    <p>Beginner Lessons — Greetings, Numbers, Days & Everyday Words</p>
+    <p>Beginner Lessons — Greetings, Numbers, Days, Words & Pronunciation 🔊 Click any word to hear it</p>
   </div>
 </header>
 
@@ -247,9 +257,53 @@
     <div class="tip">Tip: verbs change their ending with the subject (je suis / tu es / il est). Start every sentence with the subject + verb, then add where, when, and why.</div>
   </section>
 
+  <section>
+    <h2>10. Pronunciation Guide 🔊</h2>
+    <p>Click the 🔊 button next to any French word above to hear it spoken with your browser's French voice. Key sounds for the new lessons:</p>
+    <table>
+      <tr><th>French</th><th>Sounds like</th><th>Tip</th></tr>
+      <tr><td class="fr">bonjour</td><td>[bɔ̃-ʒuʁ]</td><td>"on" is nasal — say it through your nose</td></tr>
+      <tr><td class="fr">merci</td><td>[mɛʁ-si]</td><td>final "i" is pronounced; most final consonants are silent</td></tr>
+      <tr><td class="fr">vingt</td><td>[vɛ̃]</td><td>the "gt" is silent; "in" is nasal</td></tr>
+      <tr><td class="fr">soixante-dix</td><td>[swa-sɑ̃t-dis]</td><td>"x" sounds like "s"; 70 = 60 + 10</td></tr>
+      <tr><td class="fr">quatre-vingts</td><td>[katʁə-vɛ̃]</td><td>final "s" is pronounced only at exactly 80</td></tr>
+      <tr><td class="fr">quatre-vingt-un</td><td>[katʁə-vɛ̃-tœ̃]</td><td>no "s" at 81; liaison links the "t" to "un"</td></tr>
+      <tr><td class="fr">cent</td><td>[sɑ̃]</td><td>100 alone: the "t" is silent; "deux cents" keeps it [sɑ̃t]</td></tr>
+      <tr><td class="fr">mille</td><td>[mil]</td><td>final "e" is silent</td></tr>
+      <tr><td class="fr">million</td><td>[mil-jɔ̃]</td><td>"ll" sounds like "y"; "on" is nasal</td></tr>
+      <tr><td class="fr">milliard</td><td>[mil-jaʁ]</td><td>"r" is a soft sound from the back of the throat</td></tr>
+      <tr><td class="fr">lundi</td><td>[lœ̃-di]</td><td>"un" is nasal; "di" like "dee"</td></tr>
+      <tr><td class="fr">août</td><td>[ut]</td><td>almost everything is silent — just "oot"</td></tr>
+    </table>
+    <div class="tip">Rules of thumb: ① most final consonants are silent (merci → mer-si); ② an / en / in / on / un are nasal vowels; ③ liaison links a silent final consonant to a following vowel (les‿amis); ④ "u" (tu) and "ou" (nous) are different sounds; ⑤ the "r" is guttural.</div>
+  </section>
+
 </main>
 
 <footer>French Course 2 — Beginner Lessons · Made with ♥ for language learners</footer>
+
+<script>
+(function () {
+  var supported = 'speechSynthesis' in window;
+  if (!supported) { return; }
+  function speak(text) {
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+  document.querySelectorAll('td.fr').forEach(function (cell) {
+    var btn = document.createElement('button');
+    btn.className = 'speak';
+    btn.type = 'button';
+    btn.textContent = '🔊';
+    btn.title = 'Listen (French)';
+    btn.addEventListener('click', function () { speak(cell.firstChild.textContent.trim()); });
+    cell.appendChild(btn);
+  });
+})();
+</script>
 
 </body>
 </html>
