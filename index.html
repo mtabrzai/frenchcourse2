@@ -58,6 +58,27 @@
     vertical-align: middle;
   }
   .speak:hover { transform: scale(1.25); }
+  .quiz-q { border: 1px solid #eee; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+  .quiz-q p { margin: 0.2rem 0 0.5rem; }
+  .quiz-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 0.3rem 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .quiz-btn:hover:not(:disabled) { background: #eef3fc; border-color: var(--accent); }
+  .quiz-btn.correct { background: #e6f4e6; border-color: #3a9d3a; }
+  .quiz-btn.wrong { background: #fbe6e4; border-color: var(--accent-2); }
+  .quiz-btn:disabled { cursor: default; opacity: 0.9; }
+  .quiz-feedback { margin: 0.4rem 0 0 !important; font-weight: bold; }
+  #quiz-score { font-size: 1.1rem; font-weight: bold; color: var(--accent); }
   .tip {
     background: #fff8e6;
     border-left: 4px solid #f0b429;
@@ -349,6 +370,103 @@
     <div class="tip">Tip: être, avoir, aller, faire are irregular — memorize them first. Regular -er verbs (parler, manger, aimer) just drop the -er and add: -e, -es, -e, -ons, -ez, -ent. In speech, je + ai = « j'ai », and the final -ent is silent.</div>
   </section>
 
+  <section>
+    <h2>14. Practice Quiz</h2>
+    <p id="quiz-score">Score: 0 / 10</p>
+
+    <div class="quiz-q">
+      <p><strong>1.</strong> What does « la pomme » mean?</p>
+      <button class="quiz-btn" data-correct="false">banana</button>
+      <button class="quiz-btn" data-correct="true">apple</button>
+      <button class="quiz-btn" data-correct="false">bread</button>
+      <button class="quiz-btn" data-correct="false">potato</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>2.</strong> 80 in French is…</p>
+      <button class="quiz-btn" data-correct="false">quatre-vingt-un</button>
+      <button class="quiz-btn" data-correct="false">soixante-dix</button>
+      <button class="quiz-btn" data-correct="true">quatre-vingts</button>
+      <button class="quiz-btn" data-correct="false">cent</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>3.</strong> What color is the sky — « le ciel »?</p>
+      <button class="quiz-btn" data-correct="false">rouge</button>
+      <button class="quiz-btn" data-correct="true">bleu</button>
+      <button class="quiz-btn" data-correct="false">jaune</button>
+      <button class="quiz-btn" data-correct="false">noir</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>4.</strong> « J'ai faim. » means…</p>
+      <button class="quiz-btn" data-correct="true">I'm hungry.</button>
+      <button class="quiz-btn" data-correct="false">I'm thirsty.</button>
+      <button class="quiz-btn" data-correct="false">It's delicious.</button>
+      <button class="quiz-btn" data-correct="false">The bill, please.</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>5.</strong> The ils/elles form of « être » is…</p>
+      <button class="quiz-btn" data-correct="false">est</button>
+      <button class="quiz-btn" data-correct="false">sommes</button>
+      <button class="quiz-btn" data-correct="true">sont</button>
+      <button class="quiz-btn" data-correct="false">vont</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>6.</strong> « un milliard » equals…</p>
+      <button class="quiz-btn" data-correct="false">1 000 000</button>
+      <button class="quiz-btn" data-correct="false">100 000 000</button>
+      <button class="quiz-btn" data-correct="true">1 000 000 000</button>
+      <button class="quiz-btn" data-correct="false">10 000 000 000</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>7.</strong> « le poulet » is…</p>
+      <button class="quiz-btn" data-correct="false">fish</button>
+      <button class="quiz-btn" data-correct="true">chicken</button>
+      <button class="quiz-btn" data-correct="false">meat</button>
+      <button class="quiz-btn" data-correct="false">cheese</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>8.</strong> The nous form of « aller » is…</p>
+      <button class="quiz-btn" data-correct="false">vais</button>
+      <button class="quiz-btn" data-correct="false">allez</button>
+      <button class="quiz-btn" data-correct="true">allons</button>
+      <button class="quiz-btn" data-correct="false">vont</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>9.</strong> The feminine form of « vert » is…</p>
+      <button class="quiz-btn" data-correct="false">verts</button>
+      <button class="quiz-btn" data-correct="true">verte</button>
+      <button class="quiz-btn" data-correct="false">vertes</button>
+      <button class="quiz-btn" data-correct="false">verre</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <div class="quiz-q">
+      <p><strong>10.</strong> « L'addition, s'il vous plaît. » means…</p>
+      <button class="quiz-btn" data-correct="false">I would like a coffee.</button>
+      <button class="quiz-btn" data-correct="false">Where is the station?</button>
+      <button class="quiz-btn" data-correct="true">The bill, please.</button>
+      <button class="quiz-btn" data-correct="false">Thank you very much.</button>
+      <p class="quiz-feedback"></p>
+    </div>
+
+    <button id="quiz-restart" class="quiz-btn" style="width:auto;padding:0.5rem 1.25rem;">↻ Restart quiz</button>
+  </section>
+
 </main>
 
 <footer>French Course 2 — Beginner Lessons · Made with ♥ for language learners</footer>
@@ -373,6 +491,43 @@
     btn.addEventListener('click', function () { speak(cell.firstChild.textContent.trim()); });
     cell.appendChild(btn);
   });
+})();
+</script>
+
+<script>
+(function () {
+  var scoreEl = document.getElementById('quiz-score');
+  if (!scoreEl) { return; }
+  var qs = document.querySelectorAll('.quiz-q');
+  var total = qs.length;
+  var score = 0;
+  function updateScore() {
+    scoreEl.textContent = 'Score: ' + score + ' / ' + total + (score === total ? ' — Parfait! 🎉' : '');
+  }
+  qs.forEach(function (q) {
+    var btns = q.querySelectorAll('.quiz-btn');
+    var fb = q.querySelector('.quiz-feedback');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.dataset.done) { return; }
+        q.dataset.done = '1';
+        btns.forEach(function (x) { x.disabled = true; });
+        var right = q.querySelector('[data-correct="true"]');
+        if (b.dataset.correct === 'true') {
+          b.classList.add('correct');
+          score++;
+          fb.textContent = '✔ Correct!';
+        } else {
+          b.classList.add('wrong');
+          right.classList.add('correct');
+          fb.textContent = '✘ Not quite — the correct answer is highlighted in green.';
+        }
+        updateScore();
+      });
+    });
+  });
+  var rb = document.getElementById('quiz-restart');
+  if (rb) { rb.addEventListener('click', function () { location.reload(); }); }
 })();
 </script>
 
