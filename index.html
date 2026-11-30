@@ -98,6 +98,23 @@
   .flashcard-face.back { background: #fff; color: var(--ink); border: 2px solid var(--accent); transform: rotateY(180deg); font-size: 1.2rem; }
   #flash-count { color: var(--muted); margin: 0.25rem 0 0.75rem; }
   .flash-controls .quiz-btn { display: inline-block; width: auto; margin-right: 0.5rem; }
+  .match-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 680px; }
+  .match-card {
+    padding: 0.9rem 0.4rem;
+    min-height: 56px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .match-card:not(.revealed):hover { filter: brightness(1.12); }
+  .match-card.revealed { background: #fff; color: var(--ink); cursor: default; }
+  .match-card.matched { background: #e6f4e6; border-color: #3a9d3a; color: #1e6b1e; cursor: default; }
+  #match-stats { font-weight: bold; color: var(--accent); }
   .tip {
     background: #fff8e6;
     border-left: 4px solid #f0b429;
@@ -504,6 +521,14 @@
     </div>
   </section>
 
+  <section>
+    <h2>16. Matching Game</h2>
+    <p>Flip two cards and match each French word with its English meaning. <span id="match-stats"></span></p>
+    <div class="match-grid" id="match-grid"></div>
+    <p></p>
+    <button id="match-restart" class="quiz-btn" style="width:auto;padding:0.5rem 1.25rem;" type="button">↻ New game</button>
+  </section>
+
 </main>
 
 <footer>French Course 2 — Beginner Lessons · Made with ♥ for language learners</footer>
@@ -637,6 +662,93 @@
   });
   document.getElementById('flash-speak').addEventListener('click', function (e) { e.stopPropagation(); speak(deck[i][0]); });
   render();
+})();
+</script>
+
+<script>
+(function () {
+  var grid = document.getElementById('match-grid');
+  if (!grid) { return; }
+  var pairs = [
+    ['Bonjour', 'Hello'],
+    ['merci', 'Thank you'],
+    ['quatre-vingts', 'eighty'],
+    ['lundi', 'Monday'],
+    ['rouge', 'red'],
+    ['la pomme', 'apple'],
+    ['le poulet', 'chicken'],
+    ['être', 'to be']
+  ];
+  var stats = document.getElementById('match-stats');
+  var first = null;
+  var lock = false;
+  var moves = 0;
+  var matched = 0;
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { return; }
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+  function updateStats() {
+    stats.textContent = 'Moves: ' + moves + ' · Pairs: ' + matched + ' / ' + pairs.length + (matched === pairs.length ? ' — Bravo! 🎉' : '');
+  }
+  function onCard(b) {
+    if (lock || b.classList.contains('revealed')) { return; }
+    b.classList.add('revealed');
+    if (b.dataset.lang === 'fr') { speak(b.textContent); }
+    if (!first) { first = b; return; }
+    moves++;
+    if (first.dataset.pair === b.dataset.pair) {
+      first.classList.add('matched');
+      b.classList.add('matched');
+      first = null;
+      matched++;
+    } else {
+      lock = true;
+      var a = first;
+      first = null;
+      setTimeout(function () {
+        a.classList.remove('revealed');
+        b.classList.remove('revealed');
+        lock = false;
+      }, 700);
+    }
+    updateStats();
+  }
+  function build() {
+    grid.innerHTML = '';
+    first = null;
+    lock = false;
+    moves = 0;
+    matched = 0;
+    var cards = [];
+    pairs.forEach(function (p, idx) {
+      cards.push({ text: p[0], pair: idx, lang: 'fr' });
+      cards.push({ text: p[1], pair: idx, lang: 'en' });
+    });
+    for (var j = cards.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var t = cards[j];
+      cards[j] = cards[k];
+      cards[k] = t;
+    }
+    cards.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'match-card';
+      b.textContent = c.text;
+      b.dataset.pair = c.pair;
+      b.dataset.lang = c.lang;
+      b.addEventListener('click', function () { onCard(b); });
+      grid.appendChild(b);
+    });
+    updateStats();
+  }
+  document.getElementById('match-restart').addEventListener('click', build);
+  build();
 })();
 </script>
 
